@@ -2,7 +2,6 @@ import { client } from "@/lib/sanity";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import LikeButton from "@/components/like-button";
 
 async function getPost(slug: string) {
   const query = `*[_type == "post" && slug.current == $slug][0]{
@@ -10,7 +9,6 @@ async function getPost(slug: string) {
     body,
     publishedAt,
     _createdAt,
-    likes,
     "imageUrl": coalesce(
       mainImage.asset->url,
       coverImage.asset->url,
@@ -93,12 +91,9 @@ export default async function PostPage({ params }: any) {
             {dateLabel ? <span>{dateLabel}</span> : null}
             {readTimeMinutes ? <span>· {readTimeMinutes} min</span> : null}
           </div>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              {post.title}
-            </h1>
-            <LikeButton slug={slug} initialLikes={post.likes || 0} />
-          </div>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            {post.title}
+          </h1>
         </header>
       </div>
 

@@ -42,6 +42,11 @@ a {
   color: inherit;
 }
 
+/* Allow button-like links to use their explicit text colors */
+a[class*="text-"] {
+  color: revert;
+}
+
 ::selection {
   background: color-mix(in oklab, var(--accent) 20%, transparent);
 }

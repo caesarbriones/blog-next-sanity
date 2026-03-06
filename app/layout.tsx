@@ -68,7 +68,7 @@ export default function RootLayout({
                   href="/#sobre"
                   className="rounded-full px-3 py-1.5 hover:bg-black/5 hover:text-foreground dark:hover:bg-white/10"
                 >
-                  Sobre
+                  Sobre mí
                 </Link>
                 <Link
                   href="/#contacto"

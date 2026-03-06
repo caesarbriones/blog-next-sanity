@@ -9,6 +9,20 @@ const nextConfig: NextConfig = {
         pathname: "/images/**",
       },
     ],
+    localPatterns: [
+      {
+        pathname: "/avatar_my.jpeg",
+      },
+    ],
+  },
+  // Configuración para evitar caché problemática
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: '/api/:path*',
+      },
+    ];
   },
 };
 

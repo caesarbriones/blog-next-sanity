@@ -9,8 +9,12 @@ async function getPosts() {
     slug,
     publishedAt,
     _createdAt,
-    likes,
-    "excerpt": pt::text(body)[0..160],
+    body,
+    "excerpt": coalesce(
+      string(body[].children[].text)[0..100],
+      body[].children[].text[0..100],
+      title + "."
+    ),
     "imageUrl": coalesce(
       mainImage.asset->url,
       coverImage.asset->url,
@@ -39,7 +43,7 @@ export default async function Home() {
         <div className="flex items-start">
           <div className="relative h-40 w-40 overflow-hidden rounded-full bg-muted sm:h-56 sm:w-56">
             <Image
-              src="/avatar.jpeg"
+              src="/avatar_my.jpeg"
               alt="Avatar de Cesar Briones"
               fill
               className="object-cover"
@@ -83,14 +87,14 @@ export default async function Home() {
                 {post.imageUrl ? (
                   <Link
                     href={href}
-                    className="group relative block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-muted"
+                    className="group relative block aspect-[16/9] w-full max-w-md overflow-hidden rounded-xl bg-muted"
                   >
                     <Image
                       src={post.imageUrl}
                       alt={post.imageAlt ?? post.title ?? ""}
                       fill
                       className="object-cover transition duration-300 group-hover:scale-[1.02] group-hover:opacity-80"
-                      sizes="(min-width: 1024px) 640px, 100vw"
+                      sizes="(min-width: 1024px) 384px, 100vw"
                     />
                   </Link>
                 ) : null}
@@ -113,14 +117,14 @@ export default async function Home() {
                     </Link>
                   </h3>
 
-                  {post.excerpt ? (
+                  {post.excerpt && post.excerpt !== post.title + "." ? (
                     <p className="text-sm leading-relaxed text-foreground/60">
                       {post.excerpt}
-                      {post.excerpt.length >= 160 ? "…" : ""}
+                      {post.excerpt.length >= 100 ? "…" : ""}
                     </p>
                   ) : null}
 
-                  <Link href={href} className="text-xs font-semibold text-foreground/70 hover:text-foreground">
+                  <Link href={href} className="inline-flex items-center justify-center rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90">
                     LEER MÁS
                   </Link>
                 </div>
@@ -160,15 +164,15 @@ export default async function Home() {
                     {latestPost.title}
                   </Link>
                 </h3>
-                {latestPost.excerpt ? (
+                {latestPost.excerpt && latestPost.excerpt !== latestPost.title + "." ? (
                   <p className="text-sm leading-relaxed text-foreground/60">
                     {latestPost.excerpt}
-                    {latestPost.excerpt.length >= 160 ? "…" : ""}
+                    {latestPost.excerpt.length >= 100 ? "…" : ""}
                   </p>
                 ) : null}
                 <Link
                   href={`/blog/${latestPost.slug.current}`}
-                  className="text-xs font-semibold text-foreground/70 hover:text-foreground"
+                  className="inline-flex items-center justify-center rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90"
                 >
                   LEER MÁS
                 </Link>
